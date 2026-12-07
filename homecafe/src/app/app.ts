@@ -1,5 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { CafeApiService } from './services/cafe-api';
+import { RecipeData } from './data/recipe-data';
 
 @Component({
   imports: [RouterOutlet],
@@ -8,5 +10,15 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('homecafe');
+  // TEMPORARY: results for testing the API
+  drinks = signal<RecipeData[]>([]);
+  bites = signal<RecipeData[]>([]);
+
+  constructor(private api: CafeApiService) {}
+
+  // TEMPORARY: try one drink search and one bite search
+  test() {
+    this.api.searchDrinks('coffee').then((results) => this.drinks.set(results));
+    this.api.searchBites('cake').then((results) => this.bites.set(results));
+  }
 }
