@@ -1,0 +1,21 @@
+@if (recipe(); as recipe) {
+  <article class="detail">
+    <img [src]="recipe.imageUrl" [alt]="recipe.name" />
+    <div>
+      <p class="tag">{{ recipe.type === 'drink' ? 'Drink' : 'Bite' }} · {{ recipe.category }}</p>
+      <h1>{{ recipe.name }}</h1>
+
+      <h2>Ingredients</h2>
+      <ul>
+        @for (item of recipe.ingredients; track item.name) {
+          <li>{{ item.measure }} {{ item.name }}</li>
+        }
+      </ul>
+
+      <h2>Steps</h2>
+      <p class="steps">{{ recipe.instructions }}</p>
+    </div>
+  </article>
+} @else {
+  <p>Loading recipe...</p>
+}

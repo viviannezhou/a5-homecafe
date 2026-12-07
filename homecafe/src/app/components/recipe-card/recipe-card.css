@@ -1,0 +1,12 @@
+/* basic card layout (we'll style it more in step 7) */
+.card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}

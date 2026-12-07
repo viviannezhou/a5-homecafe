@@ -32,12 +32,26 @@ export class CafeApiService {
   searchBites(query: string): Promise<RecipeData[]> {
     return this.get(this.biteUrl + 'search.php?s=' + encodeURIComponent(query)).then((data) => {
       let bites = data.meals ?? []; // the API sends null when nothing matches
-      return bites
-        .filter((bite: any) => bite.strAlcoholic !== 'Alcoholic')
-        .map((bite: any) => new RecipeData(bite, 'bite'));
+      return bites.map((bite: any) => new RecipeData(bite, 'bite'));
     });
   }
 
+    // all non-alcoholic drinks (the default list on the Discover page)
+  getCafeDrinks(): Promise<RecipeData[]> {
+    return this.get(this.drinkUrl + 'filter.php?a=Non_Alcoholic').then((data) => {
+      let drinks = data.drinks ?? [];
+      return drinks.map((drink: any) => new RecipeData(drink, 'drink'));
+    });
+  }
+
+  // bites in one category, like "Dessert" or "Breakfast"
+  getBitesByCategory(category: string): Promise<RecipeData[]> {
+    return this.get(this.biteUrl + 'filter.php?c=' + encodeURIComponent(category)).then((data) => {
+      let meals = data.meals ?? [];
+      return meals.map((meal: any) => new RecipeData(meal, 'bite'));
+    });
+  }
+  
   // get one drink's full recipe by its id
   getDrinkById(id: string): Promise<RecipeData | undefined> {
     return this.get(this.drinkUrl + 'lookup.php?i=' + id).then((data) => {

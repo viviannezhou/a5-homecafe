@@ -1,15 +1,5 @@
-<!-- TEMPORARY test page for the API -->
-<h1>Home Café API test</h1>
-<button (click)="test()">Test API</button>
-
-<h2>Drinks ({{ drinks().length }})</h2>
-@for (drink of drinks(); track drink.id) {
-  <p>{{ drink.name }} ({{ drink.ingredients.length }} ingredients)</p>
-}
-
-<h2>Bites ({{ bites().length }})</h2>
-@for (bite of bites(); track bite.id) {
-  <p>{{ bite.name }} ({{ bite.ingredients.length }} ingredients)</p>
-}
-
-<router-outlet />
+<!-- the header shows on every page, and the current page loads in the router outlet -->
+<app-header />
+<main>
+  <router-outlet />
+</main>

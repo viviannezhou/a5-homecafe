@@ -1,0 +1,8 @@
+<h1>Discover</h1>
+
+<!-- one recipe card for each result (the re-used component) -->
+<div class="card-grid">
+  @for (recipe of results(); track recipe.id) {
+    <app-recipe-card [recipe]="recipe" />
+  }
+</div>

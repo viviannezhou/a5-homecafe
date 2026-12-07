@@ -1,0 +1,8 @@
+<!-- the whole card is one link to the recipe's detail page -->
+<a class="card" [routerLink]="['/recipe', recipe().type, recipe().id]">
+  <img [src]="recipe().imageUrl" [alt]="recipe().name" loading="lazy" />
+  <div class="card-text">
+    <span class="tag">{{ recipe().type === 'drink' ? 'Drink' : 'Bite' }}</span>
+    <h3>{{ recipe().name }}</h3>
+  </div>
+</a>

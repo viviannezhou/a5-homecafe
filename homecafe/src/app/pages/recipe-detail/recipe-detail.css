@@ -1,0 +1,9 @@
+.detail img {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* keep the line breaks from the API's instructions */
+.steps {
+  white-space: pre-line;
+}
