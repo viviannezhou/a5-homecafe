@@ -1,2 +1,58 @@
 <h1>My List</h1>
-<p>Your saved and rated recipes will show up here.</p>
+
+<!-- tabs; aria-pressed tells screen readers which tab is open -->
+<div class="toggle" role="group" aria-label="My List sections">
+  <button type="button" [class.selected]="tab() === 'want'" [attr.aria-pressed]="tab() === 'want'" (click)="tab.set('want')">
+    Want to try ({{ myList.wantToTry().length }})
+  </button>
+  <button type="button" [class.selected]="tab() === 'tried'" [attr.aria-pressed]="tab() === 'tried'" (click)="tab.set('tried')">
+    Tried ({{ myList.tried().length }})
+  </button>
+  <button type="button" [class.selected]="tab() === 'rankings'" [attr.aria-pressed]="tab() === 'rankings'" (click)="tab.set('rankings')">
+    Rankings
+  </button>
+</div>
+
+@if (tab() === 'want') {
+  @if (myList.wantToTry().length === 0) {
+    <p>Nothing saved yet. Find something on <a routerLink="/">Discover</a> and tap "Want to try."</p>
+  }
+  <div class="card-grid">
+    @for (recipe of myList.wantToTry(); track recipe.type + recipe.id) {
+      <app-recipe-card [recipe]="recipe" />
+    }
+  </div>
+}
+
+@if (tab() === 'tried') {
+  @if (myList.tried().length === 0) {
+    <p>You haven't rated anything yet. Open a recipe and tap "I made it!"</p>
+  }
+  <div class="card-grid">
+    @for (recipe of myList.tried(); track recipe.type + recipe.id) {
+      <app-recipe-card [recipe]="recipe" />
+    }
+  </div>
+}
+
+@if (tab() === 'rankings') {
+  @if (myList.rankings().length === 0) {
+    <p>Rate a few recipes to see your rankings.</p>
+  }
+  <!-- an ordered list, so screen readers read the rank numbers too -->
+  <ol class="rankings">
+    @for (recipe of myList.rankings(); track recipe.type + recipe.id) {
+      <li>
+        <a [routerLink]="['/recipe', recipe.type, recipe.id]">
+          <img [src]="recipe.imageUrl" alt="" />
+          <span class="rank-name">{{ recipe.name }}</span>
+          <span class="rank-score">{{ recipe.score }}/10</span>
+        </a>
+        <p class="rank-details">
+          {{ recipe.reaction ? reactionLabels[recipe.reaction] : '' }}
+          @if (recipe.note) { · "{{ recipe.note }}" }
+        </p>
+      </li>
+    }
+  </ol>
+}

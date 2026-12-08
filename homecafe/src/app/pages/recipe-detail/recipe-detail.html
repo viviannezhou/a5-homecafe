@@ -5,6 +5,46 @@
       <p class="tag">{{ recipe.type === 'drink' ? 'Drink' : 'Bite' }} · {{ recipe.category }}</p>
       <h1>{{ recipe.name }}</h1>
 
+      <!-- My List actions; role="status" makes screen readers announce the message -->
+      <div class="actions">
+        @if (saved()?.status !== 'want') {
+          <button type="button" (click)="wantToTry(recipe)">Want to try</button>
+        }
+        <button type="button" (click)="openRatingForm()">
+          {{ saved()?.status === 'tried' ? 'Edit my rating' : 'I made it!' }}
+        </button>
+        @if (saved()) {
+          <button type="button" (click)="remove(recipe)">Remove from My List</button>
+        }
+      </div>
+      <p class="message" role="status">{{ message() }}</p>
+
+      @if (saved()?.status === 'tried') {
+        <p class="my-rating">Your rating: {{ saved()?.score }}/10 @if (saved()?.note) { · "{{ saved()?.note }}" }</p>
+      }
+
+      <!-- Beli-style rating form -->
+      @if (showRatingForm()) {
+        <form class="rating-form" (ngSubmit)="saveRating(recipe)">
+          <fieldset>
+            <legend>How was it?</legend>
+            <label><input type="radio" name="reaction" value="loved" [(ngModel)]="reaction" /> Loved it</label>
+            <label><input type="radio" name="reaction" value="fine" [(ngModel)]="reaction" /> It was fine</label>
+            <label><input type="radio" name="reaction" value="disliked" [(ngModel)]="reaction" /> Didn't like it</label>
+          </fieldset>
+
+          <label for="score">Score: {{ score }}/10</label>
+          <input id="score" name="score" type="range" min="1" max="10" [(ngModel)]="score" />
+
+          <label for="note">Note (optional)</label>
+          <textarea id="note" name="note" rows="2" maxlength="150" [(ngModel)]="note"
+            placeholder="e.g. added oat milk, way better"></textarea>
+
+          <button type="submit">Save rating</button>
+          <button type="button" (click)="showRatingForm.set(false)">Cancel</button>
+        </form>
+      }
+
       <h2>Ingredients</h2>
       <ul>
         @for (item of recipe.ingredients; track item.name) {

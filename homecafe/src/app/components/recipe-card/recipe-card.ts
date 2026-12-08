@@ -1,6 +1,5 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { RecipeData } from '../../data/recipe-data';
 
 @Component({
   imports: [RouterLink],
@@ -10,5 +9,6 @@ import { RecipeData } from '../../data/recipe-data';
 })
 export class RecipeCard {
   // the recipe this card shows, passed in by whichever page uses the card
-  recipe = input.required<RecipeData>();
+  // (works for API recipes and saved recipes, since both have these fields)
+  recipe = input.required<{ id: string; type: 'drink' | 'bite'; name: string; imageUrl: string }>();
 }
