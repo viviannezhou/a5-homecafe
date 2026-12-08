@@ -1,5 +1,8 @@
+<!-- lets keyboard and screen reader users jump past the header -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
 <!-- the header shows on every page, and the current page loads in the router outlet -->
 <app-header />
-<main>
+<main id="main-content" tabindex="-1">
   <router-outlet />
 </main>

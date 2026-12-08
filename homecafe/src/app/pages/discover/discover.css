@@ -1,6 +1,25 @@
-/* cards in a grid that fits as many columns as there's room for */
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 1rem;
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.search label {
+  width: 100%;
+  font-weight: 600;
+}
+
+.search input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.category {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
 }

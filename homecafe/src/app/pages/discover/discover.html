@@ -17,12 +17,14 @@
 
 <!-- bite categories only show in bites mode -->
 @if (mode() === 'bite') {
-  <label for="category">Category</label>
-  <select id="category" name="category" [ngModel]="biteCategory" (ngModelChange)="setCategory($event)">
-    @for (category of biteCategories; track category) {
-      <option [value]="category">{{ category }}</option>
-    }
-  </select>
+  <div class="category">
+    <label for="category">Category</label>
+    <select id="category" name="category" [ngModel]="biteCategory" (ngModelChange)="setCategory($event)">
+      @for (category of biteCategories; track category) {
+        <option [value]="category">{{ category }}</option>
+      }
+    </select>
+  </div>
 }
 
 @if (loading()) {

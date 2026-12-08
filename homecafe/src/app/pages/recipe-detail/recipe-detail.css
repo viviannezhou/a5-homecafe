@@ -1,9 +1,74 @@
-.detail img {
-  width: 100%;
-  max-width: 400px;
+/* photo on the left and recipe on the right on wide screens */
+.detail {
+  display: grid;
+  grid-template-columns: minmax(250px, 400px) 1fr;
+  gap: 2rem;
+  align-items: start;
 }
 
-/* keep the line breaks from the API's instructions */
+.detail img {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.detail h1 {
+  margin: 0.5rem 0 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.message {
+  min-height: 1.6em;
+  font-weight: 600;
+}
+
+.my-rating {
+  padding: 0.75rem 1rem;
+  background: var(--pink);
+  border-radius: 12px;
+}
+
+.rating-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 420px;
+  padding: 1rem 1.25rem;
+  background: var(--white);
+  border: 2px dashed var(--rose-light);
+  border-radius: var(--radius);
+}
+
+.rating-form fieldset {
+  display: flex;
+  flex-direction: column;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rating-form legend {
+  font-weight: 600;
+}
+
+/* big, easy-to-read steps for following along while cooking */
 .steps {
   white-space: pre-line;
+  font-size: 1.1rem;
+}
+
+li {
+  margin-bottom: 0.25rem;
+}
+
+/* phones: stack the photo above the recipe */
+@media (max-width: 700px) {
+  .detail {
+    grid-template-columns: 1fr;
+  }
 }

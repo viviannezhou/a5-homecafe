@@ -1,0 +1,41 @@
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: var(--white);
+  border-bottom: 3px dotted var(--pink);
+}
+
+.logo {
+  font-size: 1.6rem;
+  color: var(--plum);
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+nav a {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  color: var(--plum);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* the link for the page you're on */
+nav a.active {
+  background: var(--pink);
+}
+
+/* phones: stack the logo above the nav */
+@media (max-width: 600px) {
+  .site-header {
+    flex-direction: column;
+    padding: 0.75rem 1rem;
+  }
+}
