@@ -22,7 +22,6 @@ export class RecipeDetail {
     if (type === 'drink') {
       this.api.getDrinkById(id).then((recipe) => this.recipe.set(recipe));
     } else {
-      // blank 3
       this.api.getBiteById(id).then((recipe) => this.recipe.set(recipe));
     }
   }

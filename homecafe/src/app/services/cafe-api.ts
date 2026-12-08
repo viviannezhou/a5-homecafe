@@ -36,7 +36,7 @@ export class CafeApiService {
     });
   }
 
-    // all non-alcoholic drinks (the default list on the Discover page)
+  // all non-alcoholic drinks (the default list on the Discover page)
   getCafeDrinks(): Promise<RecipeData[]> {
     return this.get(this.drinkUrl + 'filter.php?a=Non_Alcoholic').then((data) => {
       let drinks = data.drinks ?? [];
@@ -51,7 +51,14 @@ export class CafeApiService {
       return meals.map((meal: any) => new RecipeData(meal, 'bite'));
     });
   }
-  
+
+  // one random bite with its full recipe
+  getRandomBite(): Promise<RecipeData> {
+    return this.get(this.biteUrl + 'random.php').then((data) => {
+      return new RecipeData(data.meals[0], 'bite');
+    });
+  }
+
   // get one drink's full recipe by its id
   getDrinkById(id: string): Promise<RecipeData | undefined> {
     return this.get(this.drinkUrl + 'lookup.php?i=' + id).then((data) => {

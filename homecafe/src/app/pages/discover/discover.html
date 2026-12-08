@@ -1,5 +1,36 @@
 <h1>Discover</h1>
 
+<!-- drinks or bites toggle; aria-pressed tells screen readers which one is on -->
+<div class="toggle" role="group" aria-label="Recipe type">
+  <button type="button" [class.selected]="mode() === 'drink'" [attr.aria-pressed]="mode() === 'drink'" (click)="setMode('drink')">Drinks</button>
+  <button type="button" [class.selected]="mode() === 'bite'" [attr.aria-pressed]="mode() === 'bite'" (click)="setMode('bite')">Bites</button>
+</div>
+
+<!-- search form: pressing Enter or the button both run search() -->
+<form class="search" (ngSubmit)="search()">
+  <label for="search-box">Search {{ mode() === 'drink' ? 'drinks' : 'bites' }}</label>
+  <input id="search-box" name="query" type="search" [(ngModel)]="query"
+    [placeholder]="mode() === 'drink' ? 'e.g. latte, smoothie' : 'e.g. cake, pancakes'" />
+  <button type="submit">Search</button>
+  <button type="button" (click)="surpriseMe()">Surprise me</button>
+</form>
+
+<!-- bite categories only show in bites mode -->
+@if (mode() === 'bite') {
+  <label for="category">Category</label>
+  <select id="category" name="category" [ngModel]="biteCategory" (ngModelChange)="setCategory($event)">
+    @for (category of biteCategories; track category) {
+      <option [value]="category">{{ category }}</option>
+    }
+  </select>
+}
+
+@if (loading()) {
+  <p>Loading...</p>
+} @else if (results().length === 0) {
+  <p>No recipes found. Try a different search!</p>
+}
+
 <!-- one recipe card for each result (the re-used component) -->
 <div class="card-grid">
   @for (recipe of results(); track recipe.id) {
