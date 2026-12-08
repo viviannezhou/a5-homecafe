@@ -10,7 +10,7 @@
 <form class="search" (ngSubmit)="search()">
   <label for="search-box">Search {{ mode() === 'drink' ? 'drinks' : 'bites' }}</label>
   <input id="search-box" name="query" type="search" [(ngModel)]="query"
-    [placeholder]="mode() === 'drink' ? 'e.g. latte, smoothie' : 'e.g. cake, pancakes'" />
+    [placeholder]="mode() === 'drink' ? 'e.g. coffee, smoothie, banana' : 'e.g. cake, pancakes, apple'" />
   <button type="submit">Search</button>
   <button type="button" (click)="surpriseMe()">Surprise me</button>
 </form>
